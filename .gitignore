@@ -1,0 +1,7 @@
+#environment variable
+*.env
+
+#ignore virtual envriornment folder
+env/
+venv/
+

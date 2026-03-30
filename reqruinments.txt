@@ -1,0 +1,10 @@
+asgiref
+Django
+django-cors-headers
+django-rest-framework
+djangorestframework
+python-dotenv
+sqlparse
+tzdata
+razorpay
+
