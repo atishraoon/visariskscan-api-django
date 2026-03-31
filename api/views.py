@@ -38,7 +38,7 @@ client = razorpay.Client(
 PLAN_MAP = {
     19900: "Basic",   
     99900: "Standerd",        
-    99990: "Full", 
+    999900: "Full", 
 }
 
 
