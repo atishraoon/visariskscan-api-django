@@ -25,7 +25,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from .models import PaymentOrder
-from .utils import send_confirmation_email
+from .utils import send_confirmation_email , send_subscription_confirmation_email
 
 
 
@@ -278,13 +278,7 @@ class Subscribe(APIView):
         subscriber = Subscriber.objects.create(email=email, phone_no=phone_no)
         serializer = SubscriberSerializer(subscriber)
  
-        send_mail(
-                'Subscription Confirmation',
-                'Thank you for subscribing to our service!',
-                'visariskscan@gmail.com',
-                [email],
-                fail_silently=False,
-            )
+        send_subscription_confirmation_email(email)
         
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
