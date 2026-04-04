@@ -36,7 +36,7 @@ client = razorpay.Client(
 
 # Plan names mapped to prices
 PLAN_MAP = {
-    19900: "Basic",   
+    49900: "Basic",   
     99900: "Standerd",        
     999900: "Full", 
 }
