@@ -1,5 +1,8 @@
 from django.db import models
 from django.core.validators import RegexValidator
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
+import os
 
 class Subscriber(models.Model):
     email = models.EmailField(unique=True)
@@ -39,7 +42,7 @@ class PaymentOrder(models.Model):
 
     email = models.EmailField()
     mobile = models.CharField(max_length=15)
-    amount = models.IntegerField()          
+    amount = models.IntegerField()
     plan_name = models.CharField(max_length=50)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='created')
 
@@ -76,3 +79,10 @@ class DocumentSubmission(models.Model):
 
     def __str__(self):
         return f"Doc Submission - {self.email}"
+
+
+@receiver(post_delete, sender=DocumentSubmission)
+def delete_pdf_on_record_delete(sender, instance, **kwargs):
+    if instance.pdf_file:
+        if os.path.isfile(instance.pdf_file.path):
+            os.remove(instance.pdf_file.path)
