@@ -48,3 +48,31 @@ class PaymentOrder(models.Model):
 
     def __str__(self):
         return f"{self.email} - ₹{self.amount // 100} - {self.status}"
+
+
+class CompanyApplication(models.Model):
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    company_name = models.CharField(max_length=255)
+    company_phone = models.CharField(max_length=20, null=True, blank=True)
+    company_email = models.EmailField(null=True, blank=True)
+    company_address = models.TextField()
+    company_gstin = models.CharField(max_length=15,null=True, blank=True)
+    country_applying_for = models.CharField(max_length=100)
+    company_website = models.URLField()
+    description = models.TextField(null=True, blank=True)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.company_name} - {self.email}"
+
+
+class DocumentSubmission(models.Model):
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    description = models.TextField()
+    pdf_file = models.FileField(upload_to='submissions/pdfs/')
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Doc Submission - {self.email}"

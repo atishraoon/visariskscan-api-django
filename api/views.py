@@ -10,7 +10,6 @@ from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 
-
 import razorpay
 import hmac
 import hashlib
@@ -20,12 +19,56 @@ from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-
 from .models import PaymentOrder
 from .utils import send_confirmation_email , send_subscription_confirmation_email
+
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
+
+
+class CompanyApplicationView(APIView):
+    parser_classes = [JSONParser, FormParser]
+
+    def post(self, request):
+        serializer = CompanyApplicationSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(
+                {'success': False, 'errors': serializer.errors},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        serializer.save()
+
+        return Response(
+            {'success': True, 'message': 'Application submitted successfully.'},
+            status=status.HTTP_201_CREATED
+        )
+
+
+class DocumentSubmissionView(APIView):
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        serializer = DocumentSubmissionSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(
+                {'success': False, 'errors': serializer.errors},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        instance = serializer.save()
+
+        return Response(
+            {
+                'success': True,
+                'message': 'Document submitted successfully.',
+                'file_url': instance.pdf_file.url
+            },
+            status=status.HTTP_201_CREATED
+        )
+
+
 
 
 

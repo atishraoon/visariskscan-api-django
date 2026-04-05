@@ -29,9 +29,9 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG')  
 
-ALLOWED_HOSTS = ['*','127.0.0.1']
+ALLOWED_HOSTS = ['*','127.0.0.1','visariskscan.pythonanywhere.com']
 
-
+ 
 # Application definition
 
 INSTALLED_APPS = [
@@ -140,6 +140,9 @@ STATICFILES_DIRS = [
 # The URL to use when referring to static files
 STATIC_URL = '/static/' 
 
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
